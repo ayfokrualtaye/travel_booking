@@ -1,0 +1,370 @@
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  33%      { transform: translateY(-20px) rotate(5deg); }
+  66%      { transform: translateY(-10px) rotate(-3deg); }
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 20px rgba(14,165,233,0.3); }
+  50%      { box-shadow: 0 0 40px rgba(14,165,233,0.7); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes rippleAnim {
+  to { transform: scale(30); opacity: 0; }
+}
+@keyframes progressBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+@keyframes themeSwitch {
+  0%   { transform: scale(1) rotate(0deg); }
+  50%  { transform: scale(1.3) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0; transform: translateX(-50px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0; transform: translateX(50px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0; transform: scale(0.9);
+  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-scale.revealed { opacity: 1; transform: scale(1); }
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ===== LOADING SKELETON ===== */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-3) 25%, var(--bg-2) 50%, var(--bg-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ===== PAGE TRANSITION ===== */
+.page-transition { animation: fadeIn 0.5s ease; }
+
+/* ===== ANIMATED GRADIENT BG ===== */
+.animated-gradient {
+  background: linear-gradient(-45deg, #0ea5e9, #0072ff, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* ===== GLOW EFFECTS ===== */
+.glow-blue { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ===== HOVER MICRO-INTERACTIONS ===== */
+.hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.hover-scale { transition: transform 0.3s ease; }
+.hover-scale:hover { transform: scale(1.05); }
+.hover-glow { transition: box-shadow 0.3s ease; }
+.hover-glow:hover { box-shadow: 0 0 30px rgba(14,165,233,0.5); }
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.6); font-size: 0.75rem; letter-spacing: 1px;
+  text-transform: uppercase; animation: fadeIn 1s ease 1.5s both; z-index: 2;
+}
+.scroll-mouse {
+  width: 24px; height: 38px; border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 12px; display: flex; justify-content: center; padding-top: 6px;
+}
+.scroll-wheel {
+  width: 3px; height: 8px; background: rgba(255,255,255,0.6);
+  border-radius: 2px; animation: bounce 1.5s ease-in-out infinite;
+}
+
+/* ===== COUNTER ANIMATION ===== */
+.counter { display: inline-block; }
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed; bottom: 32px; right: 32px;
+  background: var(--dark-2); color: #fff;
+  padding: 16px 24px; border-radius: 12px;
+  font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem;
+  box-shadow: var(--shadow-lg); z-index: 9999;
+  display: flex; align-items: center; gap: 10px;
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-left: 4px solid var(--primary);
+  max-width: 360px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-left-color: #22c55e; }
+.toast.error   { border-left-color: #ef4444; }
+.toast.warning { border-left-color: #f59e0b; }
+
+/* ===== THEME TRANSITION OVERLAY ===== */
+.theme-transition-overlay {
+  position: fixed; inset: 0; z-index: 9998;
+  background: var(--page-transition-bg);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.theme-transition-overlay.flash { opacity: 0.15; }
+
+/* ===================================================
+   REAL PLANE IN MOTION — FLIGHT ANIMATIONS
+   =================================================== */
+
+/* Plane flies left → right across full screen */
+@keyframes flyAcross {
+  0%   { transform: translateX(-220px) translateY(0px) rotate(-3deg); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 220px)) translateY(-60px) rotate(-3deg); opacity: 0; }
+}
+
+/* Plane flies right → left (return flight) */
+@keyframes flyBack {
+  0%   { transform: translateX(calc(100vw + 220px)) translateY(0px) rotate(183deg) scaleY(-1); opacity: 0; }
+  5%   { opacity: 0.7; }
+  95%  { opacity: 0.7; }
+  100% { transform: translateX(-220px) translateY(40px) rotate(183deg) scaleY(-1); opacity: 0; }
+}
+
+/* Plane flies diagonally bottom-left → top-right */
+@keyframes flyDiagonal {
+  0%   { transform: translate(-200px, 120px) rotate(-8deg); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translate(calc(100vw + 200px), -80px) rotate(-8deg); opacity: 0; }
+}
+
+/* Plane flies top-right → bottom-left */
+@keyframes flyDiagonalReverse {
+  0%   { transform: translate(calc(100vw + 200px), -60px) rotate(172deg); opacity: 0; }
+  8%   { opacity: 0.8; }
+  92%  { opacity: 0.8; }
+  100% { transform: translate(-200px, 100px) rotate(172deg); opacity: 0; }
+}
+
+/* Gentle banking / tilt during flight */
+@keyframes bankLeft {
+  0%,100% { transform: rotate(-3deg); }
+  30%     { transform: rotate(-8deg) translateY(-10px); }
+  60%     { transform: rotate(2deg) translateY(5px); }
+}
+
+/* Contrail / vapor trail fade */
+@keyframes contrailFade {
+  0%   { opacity: 0.6; width: 0; }
+  50%  { opacity: 0.35; }
+  100% { opacity: 0; width: 180px; }
+}
+
+/* ===== PLANE SCENE WRAPPER ===== */
+.plane-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ===== BASE PLANE ELEMENT ===== */
+.real-plane {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));
+}
+
+.real-plane img {
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* ===== PLANE 1 — Large, main hero plane, left→right, mid altitude ===== */
+.real-plane.p1 {
+  top: 18%;
+  left: 0;
+  width: 200px;
+  animation: flyAcross 18s linear 1.5s infinite;
+}
+.real-plane.p1 img { width: 200px; height: auto; }
+
+/* ===== PLANE 2 — Smaller, high altitude, left→right, faster ===== */
+.real-plane.p2 {
+  top: 8%;
+  left: 0;
+  width: 110px;
+  opacity: 0.75;
+  animation: flyAcross 12s linear 7s infinite;
+}
+.real-plane.p2 img { width: 110px; height: auto; }
+
+/* ===== PLANE 3 — Right→left, lower altitude ===== */
+.real-plane.p3 {
+  top: 35%;
+  right: 0;
+  width: 140px;
+  opacity: 0.65;
+  animation: flyBack 22s linear 4s infinite;
+}
+.real-plane.p3 img { width: 140px; height: auto; }
+
+/* ===== PLANE 4 — Diagonal, large ===== */
+.real-plane.p4 {
+  bottom: 25%;
+  left: 0;
+  width: 160px;
+  opacity: 0.55;
+  animation: flyDiagonal 28s linear 10s infinite;
+}
+.real-plane.p4 img { width: 160px; height: auto; }
+
+/* ===== PLANE 5 — Tiny, very high, fast ===== */
+.real-plane.p5 {
+  top: 4%;
+  left: 0;
+  width: 70px;
+  opacity: 0.5;
+  animation: flyAcross 9s linear 14s infinite;
+}
+.real-plane.p5 img { width: 70px; height: auto; }
+
+/* ===== CONTRAIL (vapor trail) ===== */
+.contrail {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  height: 2px;
+  background: linear-gradient(to left, rgba(255,255,255,0.7), transparent);
+  border-radius: 2px;
+  animation: contrailFade 2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ===== MOTION BLUR EFFECT ===== */
+.real-plane.p1,
+.real-plane.p2 {
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35))
+          drop-shadow(6px 0 8px rgba(255,255,255,0.08));
+}
+
+/* ===== SECTION FLYOVER — planes that cross over other sections ===== */
+.section-plane-scene {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.section-plane {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+.section-plane img {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));
+}
+
+/* Slow scenic flyover for non-hero sections */
+@keyframes scenicFly {
+  0%   { transform: translateX(-180px) rotate(-4deg); opacity: 0; }
+  6%   { opacity: 0.7; }
+  94%  { opacity: 0.7; }
+  100% { transform: translateX(calc(100vw + 180px)) rotate(-4deg); opacity: 0; }
+}
+
+.section-plane.sp1 {
+  top: 12%;
+  left: 0;
+  width: 120px;
+  animation: scenicFly 30s linear 2s infinite;
+}
+.section-plane.sp1 img { width: 120px; height: auto; }
+
+.section-plane.sp2 {
+  top: 5%;
+  left: 0;
+  width: 80px;
+  opacity: 0.5;
+  animation: scenicFly 20s linear 15s infinite;
+}
+.section-plane.sp2 img { width: 80px; height: auto; }
+
+/* ===== RESPONSIVE — hide smaller planes on mobile ===== */
+@media (max-width: 768px) {
+  .real-plane.p3,
+  .real-plane.p4,
+  .real-plane.p5 { display: none; }
+  .real-plane.p1 { width: 130px; }
+  .real-plane.p1 img { width: 130px; }
+  .real-plane.p2 { width: 80px; }
+  .real-plane.p2 img { width: 80px; }
+}

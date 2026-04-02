@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderLux — Card Component Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    /* ── Page chrome ── */
+    body { background: var(--bg-2); padding: 0; }
+
+    .lib-header {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      padding: 48px 0 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .lib-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=60');
+      background-size: cover; background-position: center; opacity: 0.12;
+    }
+    .lib-header-inner { position: relative; z-index: 1; }
+    .lib-header h1 {
+      font-family: 'Poppins', sans-serif; font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); color: #fff; margin-bottom: 10px;
+    }
+    .lib-header p { color: rgba(255,255,255,0.65); font-size: 1rem; margin-bottom: 24px; }
+    .lib-header-nav {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center;
+    }
+    .lib-header-nav a {
+      padding: 8px 18px; border-radius: 50px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8); font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; font-weight: 600; transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .lib-header-nav a:hover {
+      background: var(--grad-primary); border-color: transparent; color: #fff;
+    }
+    .lib-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.6); font-size: 0.85rem;
+      text-decoration: none; margin-bottom: 20px; transition: color 0.3s;
+    }
+    .lib-back:hover { color: #fff; }
+
+    /* ── Section chrome ── */
+    .demo-section { padding: 64px 0; }
+    .demo-section:nth-child(even) { background: var(--bg); }
+    .demo-section:nth-child(odd)  { background: var(--bg-2); }
+
+    .demo-label {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 2.5px; color: var(--primary);
+      margin-bottom: 32px;
+    }
+    .demo-label .num {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--grad-primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+    }
+    .demo-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--card-border);
+    }
+
+    /* ── Dest card height fix for grid override ── */
+    .dest-cards-demo .dest-card { aspect-ratio: 3/4; }
+
+    /* ── Result grid 2-col ── */
+    .results-demo { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    @media(max-width:640px){ .results-demo { grid-template-columns: 1fr; } }
+
+    /* ── Buttons row ── */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* ── Badges row ── */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* ── Theme toggle ── */
+    .lib-theme-btn {
+      position: fixed; top: 20px; right: 20px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      color: var(--text); font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow); transition: all 0.3s ease;
+    }
+    .lib-theme-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+    /* ── Force reveal visible (cards are already in viewport on load) ── */
+    .reveal, .reveal-left, .reveal-right, .reveal-scale {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Theme toggle -->
+<button class="lib-theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle dark/light">🌙</button>
+
+<!-- ===== HEADER ===== -->
+<header class="lib-header">
+  <div class="container lib-header-inner">
+    <a href="../index.html" class="lib-back">
+      <i class="fas fa-arrow-left"></i> Back to WanderLux
+    </a>
+    <h1>✈️ Card Component Library</h1>
+    <p>Live preview of every reusable card pattern used across WanderLux</p>
+    <nav class="lib-header-nav" aria-label="Jump to section">
+      <a href="#dest-cards">Destination</a>
+      <a href="#detail-cards">Detail</a>
+      <a href="#pkg-cards">Packages</a>
+      <a href="#blog-cards">Blog</a>
+      <a href="#testi-cards">Testimonials</a>
+      <a href="#result-cards">Results</a>
+      <a href="#feature-cards">Features</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#badges">Badges</a>
+      <a href="#hero-preview">Page Hero</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 1. DESTINATION CARDS ===== -->
+<section class="demo-section" id="dest-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">1</span> Destination Cards</div>
+    <div class="destinations-grid dest-cards-demo" style="grid-template-columns:repeat(4,1fr)">
+
+      <div class="dest-card" tabindex="0" role="button" aria-label="Explore Bali, Indonesia">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali, Indonesia" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <button class="wishlist-btn" data-id="demo-bali" aria-label="Add Bali to wishlist"><i class="far fa-heart"></i></button>
+        <div class="dest-info">
+          <div class="dest-country">Indonesia</div>
+          <div class="dest-name">Bali</div>
+          <div class="dest-meta">
+            <div class="dest-rating"><i class="fas fa-star"></i> 4.9</div>
+            <div class="dest-price">From <span>$</span>899</div>
+          </div>
+        </div>
+        <div class="dest-explore-btn">Explore →</div>
+      </div>
+
+      <div class="dest-card" tabindex="0" role="button" aria-label="Explore Santorini, Greece">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini, Greece" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <button class="wishlist-btn" data-id="demo-santorini" aria-label="Add Santorini to wishlist"><i class="far fa-heart"></i></button>
+        <div class="dest-info">
+          <div class="dest-country">Greece</div>
+          <div class="dest-name">Santorini</div>
+          <div class="dest-meta">
+            <div class="dest-rating"><i class="fas fa-star"></i> 4.8</div>
+            <div class="dest-price">From <span>$</span>1,299</div>
+          </div>
+        </div>
+        <div class="dest-explore-btn">Explore →</div>
+      </div>
+
+      <div class="dest-card" tabindex="0" role="button" aria-label="Explore Tokyo, Japan">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo, Japan" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <button class="wishlist-btn" data-id="demo-tokyo" aria-label="Add Tokyo to wishlist"><i class="far fa-heart"></i></button>
+        <div class="dest-info">
+          <div class="dest-country">Japan</div>
+          <div class="dest-name">Tokyo</div>
+          <div class="dest-meta">
+            <div class="dest-rating"><i class="fas fa-star"></i> 4.9</div>
+            <div class="dest-price">From <span>$</span>1,499</div>
+          </div>
+        </div>
+        <div class="dest-explore-btn">Explore →</div>
+      </div>
+
+      <div class="dest-card" tabindex="0" role="button" aria-label="Explore Maldives">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <button class="wishlist-btn" data-id="demo-maldives" aria-label="Add Maldives to wishlist"><i class="far fa-heart"></i></button>
+        <div class="dest-info">
+          <div class="dest-country">Maldives</div>
+          <div class="dest-name">Maldives</div>
+          <div class="dest-meta">
+            <div class="dest-rating"><i class="fas fa-star"></i> 5.0</div>
+            <div class="dest-price">From <span>$</span>2,199</div>
+          </div>
+        </div>
+        <div class="dest-explore-btn">Explore →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. DESTINATION DETAIL CARDS ===== -->
+<section class="demo-section" id="detail-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">2</span> Destination Detail Cards</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+
+      <div class="dest-detail-card">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai" loading="lazy" />
+          <span class="dest-detail-badge">Adventure</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">UAE</div>
+          <div class="dest-detail-name">Dubai</div>
+          <p class="dest-detail-desc">Futuristic skyline, desert safaris, and world-record attractions in the heart of the Gulf.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,099</span>
+            <span class="dest-detail-rating"><i class="fas fa-star"></i> 4.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris" loading="lazy" />
+          <span class="dest-detail-badge">Classic</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">France</div>
+          <div class="dest-detail-name">Paris</div>
+          <p class="dest-detail-desc">The City of Light — art, fashion, cuisine, and the iconic Eiffel Tower await you.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $999</span>
+            <span class="dest-detail-rating"><i class="fas fa-star"></i> 4.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York" loading="lazy" />
+          <span class="dest-detail-badge">City Life</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">USA</div>
+          <div class="dest-detail-name">New York</div>
+          <p class="dest-detail-desc">The city that never sleeps — Broadway, Central Park, and iconic skyline views.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $799</span>
+            <span class="dest-detail-rating"><i class="fas fa-star"></i> 4.6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" loading="lazy" />
+          <span class="dest-detail-badge">Adventure</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Switzerland</div>
+          <div class="dest-detail-name">Swiss Alps</div>
+          <p class="dest-detail-desc">Majestic mountain peaks, pristine ski slopes, and charming alpine villages.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,800</span>
+            <span class="dest-detail-rating"><i class="fas fa-star"></i> 4.9</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. PACKAGE CARDS ===== -->
+<section class="demo-section" id="pkg-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">3</span> Package Cards</div>
+    <div class="packages-slider">
+
+      <article class="pkg-card">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=80" alt="Dubai Luxury Tour" loading="lazy" />
+          <span class="pkg-badge best">Best Deal</span>
+          <span class="pkg-duration">⏱ 7 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Dubai Luxury Tour</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel"></i> 5★ Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-user-tie"></i> Guide</span>
+            <span class="pkg-feature"><i class="fas fa-utensils"></i> Meals</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$2,499</span>
+              <span class="per">/person</span>
+            </div>
+            <button class="pkg-book-btn" type="button">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80" alt="Bali Paradise Escape" loading="lazy" />
+          <span class="pkg-badge popular">Popular</span>
+          <span class="pkg-duration">⏱ 10 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Bali Paradise Escape</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel"></i> Resort</span>
+            <span class="pkg-feature"><i class="fas fa-plane"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-spa"></i> Spa</span>
+            <span class="pkg-feature"><i class="fas fa-car"></i> Transfer</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$1,899</span>
+              <span class="per">/person</span>
+            </div>
+            <button class="pkg-book-btn" type="button">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=700&q=80" alt="Santorini Romance" loading="lazy" />
+          <span class="pkg-badge new">New</span>
+          <span class="pkg-duration">⏱ 8 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Santorini Romance</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel"></i> Cave Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-ship"></i> Cruise</span>
+            <span class="pkg-feature"><i class="fas fa-wine-glass"></i> Dining</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$3,199</span>
+              <span class="per">/person</span>
+            </div>
+            <button class="pkg-book-btn" type="button">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. BLOG CARDS ===== -->
+<section class="demo-section" id="blog-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">4</span> Blog Cards</div>
+    <div class="blog-grid">
+
+      <article class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Swiss Alps" loading="lazy" />
+          <span class="blog-category adventure">Adventure</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span>📅 Mar 15, 2026</span>
+            <span>👤 Alex Turner</span>
+            <span>⏱ 5 min read</span>
+          </div>
+          <h3 class="blog-title">10 Hidden Gems in the Swiss Alps You Must Visit</h3>
+          <p class="blog-excerpt">Beyond the famous ski resorts lies a world of untouched beauty. We explored the lesser-known valleys, crystal-clear lakes, and charming villages that most tourists never discover.</p>
+          <a href="../blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80" alt="Tokyo" loading="lazy" />
+          <span class="blog-category culture">Culture</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span>📅 Mar 10, 2026</span>
+            <span>👤 Yuki Tanaka</span>
+            <span>⏱ 7 min read</span>
+          </div>
+          <h3 class="blog-title">Tokyo on a Budget: The Ultimate 2026 Guide</h3>
+          <p class="blog-excerpt">Japan's capital doesn't have to break the bank. From free temples to affordable ramen spots, here's how to experience Tokyo's magic without spending a fortune.</p>
+          <a href="../blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&q=80" alt="Maldives" loading="lazy" />
+          <span class="blog-category tips">Travel Tips</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span>📅 Mar 5, 2026</span>
+            <span>👤 Emma Wilson</span>
+            <span>⏱ 4 min read</span>
+          </div>
+          <h3 class="blog-title">Maldives: When to Go, What to Pack & How to Save</h3>
+          <p class="blog-excerpt">Planning a Maldives trip? We break down the best seasons, essential packing tips, and insider tricks to get the most out of your overwater bungalow experience.</p>
+          <a href="../blog.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. TESTIMONIAL CARDS ===== -->
+<section class="demo-section" id="testi-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">5</span> Testimonial Cards</div>
+    <div class="testimonials-slider">
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">WanderLux made our honeymoon in Santorini absolutely magical. Every detail was perfectly arranged — from the cave hotel to the sunset cruise. We couldn't have asked for more.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah Mitchell" class="testi-avatar" loading="lazy" />
+          <div>
+            <div class="testi-name">Sarah Mitchell</div>
+            <div class="testi-role">Honeymooner · Santorini</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The Bali package was beyond our expectations. The resort was stunning, the guided tours were insightful, and the whole experience felt truly premium. Will definitely book again!</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James Kowalski" class="testi-avatar" loading="lazy" />
+          <div>
+            <div class="testi-name">James Kowalski</div>
+            <div class="testi-role">Solo Traveler · Bali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Took the whole family to Dubai and it was the trip of a lifetime. The kids loved every moment and the adults were equally impressed. Seamless booking, zero stress.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Priya Sharma" class="testi-avatar" loading="lazy" />
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">Family Trip · Dubai</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. RESULT / FILTER CARDS ===== -->
+<section class="demo-section" id="result-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">6</span> Result / Filter Cards</div>
+    <div class="results-demo">
+
+      <div class="result-card" data-price="899" data-dest="bali" data-type="relax" data-rating="5">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali" loading="lazy" />
+        <div class="result-body">
+          <div class="result-title">Bali Paradise</div>
+          <div class="result-meta"><span>🌏 Indonesia</span><span>⭐ 5.0</span><span>🏖️ Relax</span></div>
+          <div class="result-footer">
+            <span class="result-price">$899</span>
+            <button class="btn btn-primary" style="padding:8px 18px;font-size:0.8rem" type="button">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" data-price="1299" data-dest="santorini" data-type="romance" data-rating="5">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=500&q=80" alt="Santorini" loading="lazy" />
+        <div class="result-body">
+          <div class="result-title">Santorini Romance</div>
+          <div class="result-meta"><span>🌍 Greece</span><span>⭐ 4.8</span><span>💑 Romance</span></div>
+          <div class="result-footer">
+            <span class="result-price">$1,299</span>
+            <button class="btn btn-primary" style="padding:8px 18px;font-size:0.8rem" type="button">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" data-price="1499" data-dest="tokyo" data-type="culture" data-rating="5">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=500&q=80" alt="Tokyo" loading="lazy" />
+        <div class="result-body">
+          <div class="result-title">Tokyo Culture</div>
+          <div class="result-meta"><span>🌏 Japan</span><span>⭐ 4.9</span><span>🏛️ Culture</span></div>
+          <div class="result-footer">
+            <span class="result-price">$1,499</span>
+            <button class="btn btn-primary" style="padding:8px 18px;font-size:0.8rem" type="button">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" data-price="2199" data-dest="maldives" data-type="relax" data-rating="5">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives" loading="lazy" />
+        <div class="result-body">
+          <div class="result-title">Maldives Bliss</div>
+          <div class="result-meta"><span>🌊 Maldives</span><span>⭐ 5.0</span><span>🏖️ Relax</span></div>
+          <div class="result-footer">
+            <span class="result-price">$2,199</span>
+            <button class="btn btn-primary" style="padding:8px 18px;font-size:0.8rem" type="button">Book</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. FEATURE CARDS ===== -->
+<section class="demo-section" id="feature-cards">
+  <div class="container">
+    <div class="demo-label"><span class="num">7</span> Feature / Why-Us Cards</div>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure Booking</h3>
+        <p>Bank-level encryption protects every transaction. Your data is always safe with us.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Best Price Guarantee</h3>
+        <p>Find a lower price anywhere? We'll match it and give you an extra 10% off.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Free Cancellation</h3>
+        <p>Plans change. Cancel up to 48 hours before departure for a full refund.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎧</div>
+        <h3>24/7 Support</h3>
+        <p>Our travel experts are available around the clock to assist you wherever you are.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. BUTTON VARIANTS ===== -->
+<section class="demo-section" id="buttons">
+  <div class="container">
+    <div class="demo-label"><span class="num">8</span> Button Variants</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button"><i class="fas fa-plane-departure"></i> Book Now</button>
+      <button class="btn btn-secondary" type="button"><i class="fas fa-search"></i> Explore</button>
+      <button class="btn btn-dark" type="button"><i class="fas fa-heart"></i> Wishlist</button>
+      <button class="pkg-book-btn" type="button">Package Book</button>
+      <button class="filter-apply-btn" type="button" style="width:auto;padding:14px 28px;margin-top:0">Apply Filters</button>
+      <button class="btn btn-outline" type="button" style="background:var(--dark-2);border-color:rgba(14,165,233,0.6);color:var(--primary)">Outline</button>
+      <button class="search-btn" type="button" style="border-radius:12px"><i class="fas fa-search"></i> Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. BADGES & TAGS ===== -->
+<section class="demo-section" id="badges">
+  <div class="container">
+    <div class="demo-label"><span class="num">9</span> Badges & Tags</div>
+    <div class="badge-row">
+      <span class="pkg-badge best" style="position:static">Best Deal</span>
+      <span class="pkg-badge popular" style="position:static">Popular</span>
+      <span class="pkg-badge new" style="position:static">New</span>
+      <span class="blog-category adventure" style="position:static">Adventure</span>
+      <span class="blog-category culture" style="position:static">Culture</span>
+      <span class="blog-category tips" style="position:static">Travel Tips</span>
+      <span class="section-tag" style="display:inline-block">Section Tag</span>
+      <span style="background:var(--grad-primary);color:#fff;padding:4px 14px;border-radius:50px;font-size:0.75rem;font-weight:700;font-family:'Poppins',sans-serif">Luxury</span>
+      <span style="background:var(--grad-secondary);color:#fff;padding:4px 14px;border-radius:50px;font-size:0.75rem;font-weight:700;font-family:'Poppins',sans-serif">Hot Deal</span>
+      <span style="background:var(--grad-accent);color:#fff;padding:4px 14px;border-radius:50px;font-size:0.75rem;font-weight:700;font-family:'Poppins',sans-serif">Trending</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. PAGE HERO PREVIEW ===== -->
+<section class="demo-section" id="hero-preview" style="padding-bottom:0">
+  <div class="container">
+    <div class="demo-label"><span class="num">10</span> Page Hero (inner pages)</div>
+  </div>
+  <div style="position:relative;height:340px;background:linear-gradient(135deg,#0f172a,#1e3a5f);overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80');background-size:cover;background-position:center;opacity:0.35"></div>
+    <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;padding-top:0">
+      <div class="container">
+        <nav style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:20px">
+          <a href="../index.html" style="color:rgba(255,255,255,0.6);text-decoration:none">Home</a>
+          <span>/</span><span>Page Name</span>
+        </nav>
+        <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:#fff;margin-bottom:10px;font-family:'Poppins',sans-serif">Page Title Here</h1>
+        <p style="font-size:1.05rem;color:rgba(255,255,255,0.75);max-width:480px">Short descriptive subtitle for the page goes here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:var(--dark-2);padding:32px 0;text-align:center;border-top:1px solid rgba(255,255,255,0.07)">
+  <div class="container">
+    <p style="color:rgba(255,255,255,0.4);font-size:0.85rem">
+      WanderLux Card Library — All styles from <code style="color:var(--primary)">css/style.css</code> &amp; <code style="color:var(--primary)">css/animations.css</code>
+      &nbsp;·&nbsp; <a href="../index.html" style="color:var(--primary)">← Back to site</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  /* ── Minimal standalone JS — no dependency on app.js ── */
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  const html = document.documentElement;
+  const THEMES = {
+    light:'☀️', dark:'🌙', neon:'⚡', sun:'🌅', forest:'🌿', ocean:'🌊'
+  };
+  const saved = localStorage.getItem('wl-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  html.setAttribute('data-theme', saved);
+  themeBtn.textContent = THEMES[saved] || '🎨';
+
+  themeBtn.addEventListener('click', () => {
+    const keys = Object.keys(THEMES);
+    const cur = html.getAttribute('data-theme') || 'light';
+    const next = keys[(keys.indexOf(cur) + 1) % keys.length];
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('wl-theme', next);
+    themeBtn.textContent = THEMES[next];
+  });
+
+  // Wishlist heart toggle (standalone)
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.classList.toggle('active');
+      btn.innerHTML = btn.classList.contains('active')
+        ? '<i class="fas fa-heart"></i>'
+        : '<i class="far fa-heart"></i>';
+    });
+  });
+
+  // Card hover ripple
+  document.querySelectorAll('.btn, .pkg-book-btn, .filter-apply-btn, .search-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.style.cssText = `
+        position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);
+        width:10px;height:10px;
+        left:${e.clientX - rect.left - 5}px;top:${e.clientY - rect.top - 5}px;
+        transform:scale(0);animation:rippleAnim 0.6s ease-out forwards;pointer-events:none;
+      `;
+      this.style.position = 'relative';
+      this.style.overflow = 'hidden';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

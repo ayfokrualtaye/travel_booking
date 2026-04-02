@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WanderLux Destinations — Explore the world's most breathtaking places." />
+  <title>Destinations — WanderLux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .page-hero {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 80px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--white); }
+    .breadcrumb span { color: rgba(255,255,255,0.4); }
+    .page-hero h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 520px; }
+    .dest-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .dest-tab {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(0,0,0,0.1);
+      background: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+    .dest-tab:hover, .dest-tab.active {
+      background: var(--grad-primary);
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(0,114,255,0.3);
+    }
+    .destinations-full-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 1024px) { .destinations-full-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 768px)  { .destinations-full-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px)  { .destinations-full-grid { grid-template-columns: 1fr; } }
+    .dest-detail-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: var(--transition);
+      border: 1px solid var(--card-border);
+    }
+    .dest-detail-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .dest-detail-img { position: relative; height: 220px; overflow: hidden; }
+    .dest-detail-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .dest-detail-card:hover .dest-detail-img img { transform: scale(1.08); }
+    .dest-detail-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--grad-primary);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .dest-detail-body { padding: 20px; }
+    .dest-detail-country { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .dest-detail-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .dest-detail-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
+    .dest-detail-footer { display: flex; align-items: center; justify-content: space-between; }
+    .dest-detail-price { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.1rem; background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .dest-detail-rating { display: flex; align-items: center; gap: 4px; color: #fbbf24; font-size: 0.85rem; font-weight: 600; }
+    /* Styles now in css/style.css — kept here for reference only */
+  </style>
+</head>
+<body>
+<div id="page-progress" role="progressbar" aria-label="Page loading"></div>
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo" aria-label="WanderLux Home">
+      <div class="logo-icon" aria-hidden="true">✈️</div>WanderLux
+    </a>
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="destinations.html" class="nav-link active">Destinations</a></li>
+      <li><a href="packages.html" class="nav-link">Packages</a></li>
+      <li><a href="booking.html" class="nav-link">Booking</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="theme-picker-wrap">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Change theme" title="Change theme">🎨</button>
+        <div class="theme-picker-panel" id="themePanel" role="menu" aria-label="Choose a theme">
+          <h4>Choose Theme</h4>
+          <div class="theme-option active" data-theme="light" role="menuitem" tabindex="0"><div class="theme-swatch swatch-light"></div><div class="theme-option-info"><div class="theme-option-name">Light</div><div class="theme-option-desc">Clean sky blue</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="dark" role="menuitem" tabindex="0"><div class="theme-swatch swatch-dark"></div><div class="theme-option-info"><div class="theme-option-name">Dark</div><div class="theme-option-desc">Midnight navy</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="neon" role="menuitem" tabindex="0"><div class="theme-swatch swatch-neon"></div><div class="theme-option-info"><div class="theme-option-name">Neon</div><div class="theme-option-desc">Electric purple</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="sun" role="menuitem" tabindex="0"><div class="theme-swatch swatch-sun"></div><div class="theme-option-info"><div class="theme-option-name">Sun</div><div class="theme-option-desc">Warm amber gold</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="forest" role="menuitem" tabindex="0"><div class="theme-swatch swatch-forest"></div><div class="theme-option-info"><div class="theme-option-name">Forest</div><div class="theme-option-desc">Deep emerald</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="ocean" role="menuitem" tabindex="0"><div class="theme-swatch swatch-ocean"></div><div class="theme-option-info"><div class="theme-option-name">Ocean</div><div class="theme-option-desc">Teal aqua depths</div></div><span class="theme-check">✓</span></div>
+        </div>
+      </div>
+      <button class="nav-wishlist" aria-label="View wishlist"><i class="fas fa-heart" aria-hidden="true"></i><span class="wishlist-count">0</span></button>
+      <a href="booking.html" class="btn btn-primary"><i class="fas fa-plane-departure" aria-hidden="true"></i> Book Now</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero" aria-label="Destinations hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><span>Destinations</span>
+      </nav>
+      <h1>Explore Destinations</h1>
+      <p>From tropical islands to ancient cities — find your next adventure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES STRIP -->
+<section class="planes-strip" aria-label="Aircraft in flight" aria-hidden="true">
+  <div class="planes-strip-inner">
+    <div class="strip-plane sp-a"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=500&q=85&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-b"><img src="https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-c"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-d"><img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=300&q=75&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-e"><img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+  </div>
+  <div class="planes-strip-overlay"></div>
+  <div class="planes-strip-text"><span>✈</span> Explore Every Corner of the World</div>
+</section>
+
+<!-- DESTINATIONS GRID -->
+<section class="section" style="background:var(--secondary)" aria-label="All Destinations">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Worldwide</span>
+      <h2 class="section-title reveal">All Destinations</h2>
+      <p class="section-subtitle reveal delay-1">Browse our curated collection of the world's most stunning travel destinations.</p>
+    </div>
+
+    <div class="dest-tabs" role="tablist" aria-label="Filter by region">
+      <button class="dest-tab active" data-region="all" role="tab">🌍 All</button>
+      <button class="dest-tab" data-region="asia" role="tab">🌏 Asia</button>
+      <button class="dest-tab" data-region="europe" role="tab">🏰 Europe</button>
+      <button class="dest-tab" data-region="americas" role="tab">🌎 Americas</button>
+      <button class="dest-tab" data-region="middleeast" role="tab">🕌 Middle East</button>
+      <button class="dest-tab" data-region="oceania" role="tab">🏝️ Oceania</button>
+    </div>
+
+    <div class="destinations-full-grid" id="dest-grid">
+
+      <div class="dest-detail-card reveal" data-region="asia">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali, Indonesia" loading="lazy" />
+          <span class="dest-detail-badge">Most Popular</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Indonesia</div>
+          <div class="dest-detail-name">Bali</div>
+          <p class="dest-detail-desc">Tropical paradise with lush rice terraces, ancient temples, and world-class surf beaches.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $899</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-1" data-region="europe">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini, Greece" loading="lazy" />
+          <span class="dest-detail-badge">Romantic</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Greece</div>
+          <div class="dest-detail-name">Santorini</div>
+          <p class="dest-detail-desc">Iconic white-washed buildings, volcanic beaches, and breathtaking Aegean sunsets.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,299</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-2" data-region="asia">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo, Japan" loading="lazy" />
+          <span class="dest-detail-badge">Culture</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Japan</div>
+          <div class="dest-detail-name">Tokyo</div>
+          <p class="dest-detail-desc">A dazzling blend of ultramodern and traditional, from neon-lit skyscrapers to historic temples.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,499</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-3" data-region="oceania">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives" loading="lazy" />
+          <span class="dest-detail-badge">Luxury</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Maldives</div>
+          <div class="dest-detail-name">Maldives</div>
+          <p class="dest-detail-desc">Crystal-clear lagoons, overwater bungalows, and vibrant coral reefs in the Indian Ocean.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $2,199</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 5.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal" data-region="middleeast">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai, UAE" loading="lazy" />
+          <span class="dest-detail-badge">Adventure</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">UAE</div>
+          <div class="dest-detail-name">Dubai</div>
+          <p class="dest-detail-desc">Futuristic skyline, desert safaris, and world-record attractions in the heart of the Gulf.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,099</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-1" data-region="europe">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris, France" loading="lazy" />
+          <span class="dest-detail-badge">Classic</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">France</div>
+          <div class="dest-detail-name">Paris</div>
+          <p class="dest-detail-desc">The City of Light — art, fashion, cuisine, and the iconic Eiffel Tower await you.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $999</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-2" data-region="americas">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York, USA" loading="lazy" />
+          <span class="dest-detail-badge">City Life</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">USA</div>
+          <div class="dest-detail-name">New York</div>
+          <p class="dest-detail-desc">The city that never sleeps — Broadway, Central Park, and iconic skyline views.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $799</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-3" data-region="europe">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" loading="lazy" />
+          <span class="dest-detail-badge">Adventure</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Switzerland</div>
+          <div class="dest-detail-name">Swiss Alps</div>
+          <p class="dest-detail-desc">Majestic mountain peaks, pristine ski slopes, and charming alpine villages.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,800</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal" data-region="asia">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Bangkok, Thailand" loading="lazy" />
+          <span class="dest-detail-badge">Trending</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Thailand</div>
+          <div class="dest-detail-name">Bangkok</div>
+          <p class="dest-detail-desc">Vibrant street life, ornate shrines, and a legendary food scene in Southeast Asia's hub.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $749</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-1" data-region="americas">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=600&q=80" alt="Rio de Janeiro, Brazil" loading="lazy" />
+          <span class="dest-detail-badge">Vibrant</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Brazil</div>
+          <div class="dest-detail-name">Rio de Janeiro</div>
+          <p class="dest-detail-desc">Carnival spirit, Copacabana beach, and the iconic Christ the Redeemer statue.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,150</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-2" data-region="europe">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600&q=80" alt="Venice, Italy" loading="lazy" />
+          <span class="dest-detail-badge">Romantic</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Italy</div>
+          <div class="dest-detail-name">Venice</div>
+          <p class="dest-detail-desc">Floating city of canals, gondolas, and Renaissance art — utterly unlike anywhere else.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $1,100</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-detail-card reveal delay-3" data-region="middleeast">
+        <div class="dest-detail-img">
+          <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=600&q=80" alt="Petra, Jordan" loading="lazy" />
+          <span class="dest-detail-badge">Historic</span>
+        </div>
+        <div class="dest-detail-body">
+          <div class="dest-detail-country">Jordan</div>
+          <div class="dest-detail-name">Petra</div>
+          <p class="dest-detail-desc">The rose-red city carved into rock — one of the world's most extraordinary archaeological sites.</p>
+          <div class="dest-detail-footer">
+            <span class="dest-detail-price">From $950</span>
+            <span class="dest-detail-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.8</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" aria-label="Newsletter subscription">
+  <div class="container">
+    <div class="newsletter-content reveal">
+      <h2>✈️ Get Travel Deals First</h2>
+      <p>Subscribe and receive exclusive deals, travel tips, and destination guides straight to your inbox.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="Enter your email address..." aria-label="Email address" required />
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact" aria-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+        <p class="footer-desc">Your trusted partner for premium travel experiences worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">→ Home</a></li>
+          <li><a href="destinations.html" class="footer-link">→ Destinations</a></li>
+          <li><a href="packages.html" class="footer-link">→ Packages</a></li>
+          <li><a href="booking.html" class="footer-link">→ Book a Trip</a></li>
+          <li><a href="blog.html" class="footer-link">→ Travel Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">→ Bali, Indonesia</a></li>
+          <li><a href="#" class="footer-link">→ Santorini, Greece</a></li>
+          <li><a href="#" class="footer-link">→ Tokyo, Japan</a></li>
+          <li><a href="#" class="footer-link">→ Dubai, UAE</a></li>
+          <li><a href="#" class="footer-link">→ Maldives</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><span>123 Travel Street, New York, NY 10001</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-phone"></i></div><span>+1 (800) 123-4567</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><span>hello@wanderlux.com</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WanderLux. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<div class="cookie-banner" role="alert"><p>🍪 We use cookies to enhance your experience. <a href="#">Cookie Policy</a>.</p><div class="cookie-actions"><button class="cookie-accept">Accept All</button><button class="cookie-decline">Decline</button></div></div>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script>
+  // Region filter tabs
+  document.querySelectorAll('.dest-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.dest-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const region = tab.dataset.region;
+      document.querySelectorAll('#dest-grid .dest-detail-card').forEach(card => {
+        card.style.display = (region === 'all' || card.dataset.region === region) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

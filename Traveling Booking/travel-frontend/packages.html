@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WanderLux Travel Packages — All-inclusive curated packages for every traveler." />
+  <title>Packages — WanderLux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .page-hero {
+      position: relative; height: 480px; display: flex; align-items: center;
+      overflow: hidden; background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80');
+      background-size: cover; background-position: center; opacity: 0.35;
+    }
+    .page-hero-content { position: relative; z-index: 2; width: 100%; padding-top: 80px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 520px; }
+    .pkg-filter-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px;
+    }
+    .pkg-filter-btn {
+      padding: 10px 24px; border-radius: 50px; border: 1.5px solid rgba(0,0,0,0.1);
+      background: var(--white); font-family: 'Poppins', sans-serif; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer; transition: var(--transition); color: var(--text-light);
+    }
+    .pkg-filter-btn:hover, .pkg-filter-btn.active {
+      background: var(--grad-primary); color: var(--white); border-color: transparent;
+      box-shadow: 0 4px 15px rgba(0,114,255,0.3);
+    }
+    .packages-full-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    @media (max-width: 1024px) { .packages-full-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 600px)  { .packages-full-grid { grid-template-columns: 1fr; } }
+    .pkg-compare-bar {
+      background: var(--dark); color: var(--white); padding: 20px 0;
+      position: sticky; bottom: 0; z-index: 100; display: none;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    }
+    .pkg-compare-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .pkg-compare-bar p { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+    .pkg-compare-bar.show { display: block; }
+  </style>
+</head>
+<body>
+<div id="page-progress" role="progressbar" aria-label="Page loading"></div>
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="destinations.html" class="nav-link">Destinations</a></li>
+      <li><a href="packages.html" class="nav-link active">Packages</a></li>
+      <li><a href="booking.html" class="nav-link">Booking</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="theme-picker-wrap">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Change theme" title="Change theme">🎨</button>
+        <div class="theme-picker-panel" id="themePanel" role="menu" aria-label="Choose a theme">
+          <h4>Choose Theme</h4>
+          <div class="theme-option active" data-theme="light" role="menuitem" tabindex="0"><div class="theme-swatch swatch-light"></div><div class="theme-option-info"><div class="theme-option-name">Light</div><div class="theme-option-desc">Clean sky blue</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="dark" role="menuitem" tabindex="0"><div class="theme-swatch swatch-dark"></div><div class="theme-option-info"><div class="theme-option-name">Dark</div><div class="theme-option-desc">Midnight navy</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="neon" role="menuitem" tabindex="0"><div class="theme-swatch swatch-neon"></div><div class="theme-option-info"><div class="theme-option-name">Neon</div><div class="theme-option-desc">Electric purple</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="sun" role="menuitem" tabindex="0"><div class="theme-swatch swatch-sun"></div><div class="theme-option-info"><div class="theme-option-name">Sun</div><div class="theme-option-desc">Warm amber gold</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="forest" role="menuitem" tabindex="0"><div class="theme-swatch swatch-forest"></div><div class="theme-option-info"><div class="theme-option-name">Forest</div><div class="theme-option-desc">Deep emerald</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="ocean" role="menuitem" tabindex="0"><div class="theme-swatch swatch-ocean"></div><div class="theme-option-info"><div class="theme-option-name">Ocean</div><div class="theme-option-desc">Teal aqua depths</div></div><span class="theme-check">✓</span></div>
+        </div>
+      </div>
+      <button class="nav-wishlist" aria-label="View wishlist"><i class="fas fa-heart" aria-hidden="true"></i><span class="wishlist-count">0</span></button>
+      <a href="booking.html" class="btn btn-primary"><i class="fas fa-plane-departure" aria-hidden="true"></i> Book Now</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero" aria-label="Packages hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><span>Packages</span>
+      </nav>
+      <h1>Travel Packages</h1>
+      <p>All-inclusive packages crafted for every type of traveler.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES STRIP -->
+<section class="planes-strip" aria-label="Aircraft in flight" aria-hidden="true">
+  <div class="planes-strip-inner">
+    <div class="strip-plane sp-a"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=500&q=85&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-b"><img src="https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-c"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-d"><img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=300&q=75&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+    <div class="strip-plane sp-e"><img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=400&q=80&auto=format&fit=crop" alt="" /><div class="strip-contrail"></div></div>
+  </div>
+  <div class="planes-strip-overlay"></div>
+  <div class="planes-strip-text"><span>✈</span> All-Inclusive Packages Await</div>
+</section>
+
+<!-- PACKAGES SECTION -->
+<section class="section" style="background:var(--secondary)" aria-label="All Packages">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Curated</span>
+      <h2 class="section-title reveal">All-Inclusive Packages</h2>
+      <p class="section-subtitle reveal delay-1">Every package includes flights, accommodation, guided tours, and more.</p>
+    </div>
+
+    <div class="pkg-filter-bar" role="group" aria-label="Filter packages">
+      <button class="pkg-filter-btn active" data-filter="all">🌍 All Packages</button>
+      <button class="pkg-filter-btn" data-filter="luxury">💎 Luxury</button>
+      <button class="pkg-filter-btn" data-filter="adventure">🏔️ Adventure</button>
+      <button class="pkg-filter-btn" data-filter="romance">💑 Romance</button>
+      <button class="pkg-filter-btn" data-filter="family">👨‍👩‍👧 Family</button>
+      <button class="pkg-filter-btn" data-filter="budget">💰 Budget</button>
+    </div>
+
+    <div class="packages-full-grid" id="pkg-grid">
+
+      <article class="pkg-card reveal" data-category="luxury">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=80" alt="Dubai Luxury Tour" loading="lazy" />
+          <span class="pkg-badge best">Best Deal</span>
+          <span class="pkg-duration">⏱ 7 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Dubai Luxury Tour</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> 5★ Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-user-tie" aria-hidden="true"></i> Guide</span>
+            <span class="pkg-feature"><i class="fas fa-utensils" aria-hidden="true"></i> Meals</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$2,499</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-1" data-category="romance">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80" alt="Bali Paradise Escape" loading="lazy" />
+          <span class="pkg-badge popular">Popular</span>
+          <span class="pkg-duration">⏱ 10 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Bali Paradise Escape</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Resort</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-spa" aria-hidden="true"></i> Spa</span>
+            <span class="pkg-feature"><i class="fas fa-car" aria-hidden="true"></i> Transfer</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$1,899</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-2" data-category="romance">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=700&q=80" alt="Santorini Romance" loading="lazy" />
+          <span class="pkg-badge new">New</span>
+          <span class="pkg-duration">⏱ 8 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Santorini Romance</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Cave Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-ship" aria-hidden="true"></i> Cruise</span>
+            <span class="pkg-feature"><i class="fas fa-wine-glass" aria-hidden="true"></i> Dining</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$3,199</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal" data-category="adventure">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80" alt="Tokyo Adventure" loading="lazy" />
+          <span class="pkg-badge popular">Popular</span>
+          <span class="pkg-duration">⏱ 12 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Tokyo Adventure</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-train" aria-hidden="true"></i> Rail Pass</span>
+            <span class="pkg-feature"><i class="fas fa-user-tie" aria-hidden="true"></i> Guide</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$2,799</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-1" data-category="luxury">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&q=80" alt="Maldives Overwater Bliss" loading="lazy" />
+          <span class="pkg-badge best">Best Deal</span>
+          <span class="pkg-duration">⏱ 6 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Maldives Overwater Bliss</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-water" aria-hidden="true"></i> Overwater Villa</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-fish" aria-hidden="true"></i> Diving</span>
+            <span class="pkg-feature"><i class="fas fa-utensils" aria-hidden="true"></i> All-Inclusive</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$4,499</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-2" data-category="budget">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700&q=80" alt="Paris City of Love" loading="lazy" />
+          <span class="pkg-badge new">New</span>
+          <span class="pkg-duration">⏱ 5 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Paris City of Love</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Boutique Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-landmark" aria-hidden="true"></i> Tours</span>
+            <span class="pkg-feature"><i class="fas fa-wine-glass" aria-hidden="true"></i> Wine Tasting</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$1,699</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal" data-category="family">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Swiss Alps Family" loading="lazy" />
+          <span class="pkg-badge popular">Popular</span>
+          <span class="pkg-duration">⏱ 9 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Swiss Alps Family Escape</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Chalet</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-skiing" aria-hidden="true"></i> Ski Pass</span>
+            <span class="pkg-feature"><i class="fas fa-child" aria-hidden="true"></i> Kids Club</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$3,499</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-1" data-category="adventure">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=700&q=80" alt="Thailand Explorer" loading="lazy" />
+          <span class="pkg-badge new">New</span>
+          <span class="pkg-duration">⏱ 14 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Thailand Explorer</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Resorts</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-motorcycle" aria-hidden="true"></i> Tours</span>
+            <span class="pkg-feature"><i class="fas fa-utensils" aria-hidden="true"></i> Street Food</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$1,499</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-card reveal delay-2" data-category="budget">
+        <div class="pkg-img-wrap">
+          <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700&q=80" alt="Rio Carnival" loading="lazy" />
+          <span class="pkg-badge popular">Popular</span>
+          <span class="pkg-duration">⏱ 7 Days</span>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-title">Rio Carnival Experience</h3>
+          <div class="pkg-features">
+            <span class="pkg-feature"><i class="fas fa-hotel" aria-hidden="true"></i> Hotel</span>
+            <span class="pkg-feature"><i class="fas fa-plane" aria-hidden="true"></i> Flights</span>
+            <span class="pkg-feature"><i class="fas fa-music" aria-hidden="true"></i> Carnival</span>
+            <span class="pkg-feature"><i class="fas fa-umbrella-beach" aria-hidden="true"></i> Beach</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <span class="from">Starting from</span>
+              <span class="amount">$2,100</span>
+              <span class="per">/person</span>
+            </div>
+            <a href="booking.html" class="pkg-book-btn">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" aria-label="Newsletter subscription">
+  <div class="container">
+    <div class="newsletter-content reveal">
+      <h2>✈️ Get Travel Deals First</h2>
+      <p>Subscribe and receive exclusive deals, travel tips, and destination guides straight to your inbox.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="Enter your email address..." aria-label="Email address" required />
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact" aria-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+        <p class="footer-desc">Your trusted partner for premium travel experiences worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">→ Home</a></li>
+          <li><a href="destinations.html" class="footer-link">→ Destinations</a></li>
+          <li><a href="packages.html" class="footer-link">→ Packages</a></li>
+          <li><a href="booking.html" class="footer-link">→ Book a Trip</a></li>
+          <li><a href="blog.html" class="footer-link">→ Travel Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Package Types</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">→ Luxury Packages</a></li>
+          <li><a href="#" class="footer-link">→ Adventure Tours</a></li>
+          <li><a href="#" class="footer-link">→ Family Holidays</a></li>
+          <li><a href="#" class="footer-link">→ Romantic Getaways</a></li>
+          <li><a href="#" class="footer-link">→ Budget Trips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><span>123 Travel Street, New York, NY 10001</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-phone"></i></div><span>+1 (800) 123-4567</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><span>hello@wanderlux.com</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WanderLux. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<div class="cookie-banner" role="alert"><p>🍪 We use cookies to enhance your experience. <a href="#">Cookie Policy</a>.</p><div class="cookie-actions"><button class="cookie-accept">Accept All</button><button class="cookie-decline">Decline</button></div></div>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script>
+  document.querySelectorAll('.pkg-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#pkg-grid .pkg-card').forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!--
+  REUSABLE NAVBAR COMPONENT
+  Usage: Include via JS fetch or copy into each page.
+  Active link: add class="nav-link active" to the current page link.
+  Path prefix: adjust href paths per page depth (root vs subdir).
+-->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+
+    <a href="index.html" class="nav-logo" aria-label="WanderLux Home">
+      <div class="logo-icon" aria-hidden="true">✈️</div>
+      WanderLux
+    </a>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html"        class="nav-link" data-page="home">Home</a></li>
+      <li><a href="destinations.html" class="nav-link" data-page="destinations">Destinations</a></li>
+      <li><a href="packages.html"     class="nav-link" data-page="packages">Packages</a></li>
+      <li><a href="booking.html"      class="nav-link" data-page="booking">Booking</a></li>
+      <li><a href="blog.html"         class="nav-link" data-page="blog">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-link" data-page="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="booking.html" class="btn btn-primary">
+        <i class="fas fa-plane-departure" aria-hidden="true"></i> Book Now
+      </a>
+    </div>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>

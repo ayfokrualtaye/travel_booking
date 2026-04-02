@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WanderLux Booking — Reserve your dream trip in three simple steps." />
+  <title>Book a Trip — WanderLux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .page-hero {
+      position: relative; height: 380px; display: flex; align-items: center;
+      overflow: hidden; background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80');
+      background-size: cover; background-position: center; opacity: 0.3;
+    }
+    .page-hero-content { position: relative; z-index: 2; width: 100%; padding-top: 80px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 520px; }
+    .booking-page-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+      padding: 80px 0;
+      position: relative; overflow: hidden;
+    }
+    .booking-page-section::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(14,165,233,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(161,140,209,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .why-book { background: var(--secondary); }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    @media (max-width: 1024px) { .why-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px)  { .why-grid { grid-template-columns: 1fr; } }
+    .why-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 32px 24px;
+      text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: var(--transition); border: 1px solid rgba(0,0,0,0.05);
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .why-icon {
+      width: 64px; height: 64px; border-radius: 16px; background: var(--grad-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin: 0 auto 20px; box-shadow: 0 8px 20px rgba(0,114,255,0.3);
+    }
+    .why-card h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 8px; }
+    .why-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  </style>
+</head>
+<body>
+<div id="page-progress" role="progressbar" aria-label="Page loading"></div>
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="destinations.html" class="nav-link">Destinations</a></li>
+      <li><a href="packages.html" class="nav-link">Packages</a></li>
+      <li><a href="booking.html" class="nav-link active">Booking</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="theme-picker-wrap">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Change theme" title="Change theme">🎨</button>
+        <div class="theme-picker-panel" id="themePanel" role="menu" aria-label="Choose a theme">
+          <h4>Choose Theme</h4>
+          <div class="theme-option active" data-theme="light" role="menuitem" tabindex="0"><div class="theme-swatch swatch-light"></div><div class="theme-option-info"><div class="theme-option-name">Light</div><div class="theme-option-desc">Clean sky blue</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="dark" role="menuitem" tabindex="0"><div class="theme-swatch swatch-dark"></div><div class="theme-option-info"><div class="theme-option-name">Dark</div><div class="theme-option-desc">Midnight navy</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="neon" role="menuitem" tabindex="0"><div class="theme-swatch swatch-neon"></div><div class="theme-option-info"><div class="theme-option-name">Neon</div><div class="theme-option-desc">Electric purple</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="sun" role="menuitem" tabindex="0"><div class="theme-swatch swatch-sun"></div><div class="theme-option-info"><div class="theme-option-name">Sun</div><div class="theme-option-desc">Warm amber gold</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="forest" role="menuitem" tabindex="0"><div class="theme-swatch swatch-forest"></div><div class="theme-option-info"><div class="theme-option-name">Forest</div><div class="theme-option-desc">Deep emerald</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="ocean" role="menuitem" tabindex="0"><div class="theme-swatch swatch-ocean"></div><div class="theme-option-info"><div class="theme-option-name">Ocean</div><div class="theme-option-desc">Teal aqua depths</div></div><span class="theme-check">✓</span></div>
+        </div>
+      </div>
+      <button class="nav-wishlist" aria-label="View wishlist"><i class="fas fa-heart" aria-hidden="true"></i><span class="wishlist-count">0</span></button>
+      <a href="booking.html" class="btn btn-primary"><i class="fas fa-plane-departure" aria-hidden="true"></i> Book Now</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero" aria-label="Booking hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><span>Booking</span>
+      </nav>
+      <h1>Book Your Trip</h1>
+      <p>Three simple steps to your dream vacation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BOOK WITH US -->
+<section class="section-sm why-book" aria-label="Why book with us">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🔒</div>
+        <h3>Secure Booking</h3>
+        <p>Your payment and personal data are protected with bank-level encryption.</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">💰</div>
+        <h3>Best Price Guarantee</h3>
+        <p>Find a lower price? We'll match it and give you an extra 10% off.</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">🔄</div>
+        <h3>Free Cancellation</h3>
+        <p>Plans change. Cancel up to 48 hours before departure for a full refund.</p>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">🎧</div>
+        <h3>24/7 Support</h3>
+        <p>Our travel experts are available around the clock to assist you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-page-section" id="booking" aria-label="Booking form">
+  <div class="container">
+    <div class="booking-container">
+      <div class="text-center">
+        <span class="section-tag">Book Now</span>
+        <h2 class="section-title" style="color:var(--white)">Reserve Your Journey</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.65)">Three simple steps to your dream vacation.</p>
+      </div>
+
+      <div class="progress-bar" role="progressbar" aria-label="Booking steps">
+        <div class="progress-step active" data-step="1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Select Trip</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Your Details</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Payment</span>
+        </div>
+      </div>
+
+      <div class="booking-form">
+        <!-- Step 1 -->
+        <div class="booking-step active" data-step="1">
+          <h3>🗺️ Choose Your Package</h3>
+          <div class="trip-options">
+            <div class="trip-option" data-price="1899" tabindex="0" role="button" aria-label="Select Bali Paradise">
+              <div class="trip-icon">🏝️</div>
+              <div class="trip-name">Bali Paradise</div>
+              <div class="trip-price">From $1,899/person</div>
+            </div>
+            <div class="trip-option" data-price="2499" tabindex="0" role="button" aria-label="Select Dubai Luxury">
+              <div class="trip-icon">🏙️</div>
+              <div class="trip-name">Dubai Luxury</div>
+              <div class="trip-price">From $2,499/person</div>
+            </div>
+            <div class="trip-option" data-price="3199" tabindex="0" role="button" aria-label="Select Santorini Romance">
+              <div class="trip-icon">🌅</div>
+              <div class="trip-name">Santorini Romance</div>
+              <div class="trip-price">From $3,199/person</div>
+            </div>
+            <div class="trip-option" data-price="2799" tabindex="0" role="button" aria-label="Select Tokyo Adventure">
+              <div class="trip-icon">🗼</div>
+              <div class="trip-name">Tokyo Adventure</div>
+              <div class="trip-price">From $2,799/person</div>
+            </div>
+            <div class="trip-option" data-price="4499" tabindex="0" role="button" aria-label="Select Maldives Bliss">
+              <div class="trip-icon">🤿</div>
+              <div class="trip-name">Maldives Bliss</div>
+              <div class="trip-price">From $4,499/person</div>
+            </div>
+            <div class="trip-option" data-price="1699" tabindex="0" role="button" aria-label="Select Paris Escape">
+              <div class="trip-icon">🗼</div>
+              <div class="trip-name">Paris Escape</div>
+              <div class="trip-price">From $1,699/person</div>
+            </div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn-next" type="button">Next: Your Details →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="booking-step" data-step="2">
+          <h3>👤 Personal Details</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" placeholder="John" required autocomplete="given-name" />
+              <span class="error-msg">Please enter your first name</span>
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" placeholder="Doe" required autocomplete="family-name" />
+              <span class="error-msg">Please enter your last name</span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="john@example.com" required autocomplete="email" />
+              <span class="error-msg">Please enter a valid email</span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+1 234 567 8900" required autocomplete="tel" />
+              <span class="error-msg">Please enter a valid phone number</span>
+            </div>
+            <div class="form-group">
+              <label for="check-in">Check-in Date *</label>
+              <input type="date" id="check-in" required />
+              <span class="error-msg">Please select a date</span>
+            </div>
+            <div class="form-group">
+              <label for="guests-count">Number of Guests *</label>
+              <select id="guests-count" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+              <span class="error-msg">Please select number of guests</span>
+            </div>
+            <div class="form-group full">
+              <label for="special-requests">Special Requests</label>
+              <textarea id="special-requests" placeholder="Any dietary requirements, accessibility needs, or special occasions..." rows="3"></textarea>
+            </div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn-back" type="button">← Back</button>
+            <button class="btn-next" type="button">Next: Payment →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="booking-step" data-step="3">
+          <h3>💳 Payment Summary</h3>
+          <div class="payment-summary">
+            <div class="summary-row"><span>Traveler</span><span class="value" id="summary-name">—</span></div>
+            <div class="summary-row"><span>Package</span><span class="value" id="summary-trip">—</span></div>
+            <div class="summary-row"><span>Check-in Date</span><span class="value" id="summary-date">—</span></div>
+            <div class="summary-row"><span>Guests</span><span class="value" id="summary-guests">—</span></div>
+            <div class="summary-row"><span>Taxes & Fees</span><span class="value">Included</span></div>
+            <div class="summary-row total"><span>Total Amount</span><span class="value" id="summary-total">—</span></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="card-name">Cardholder Name</label>
+              <input type="text" id="card-name" placeholder="John Doe" autocomplete="cc-name" />
+            </div>
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="•••• •••• •••• ••••" maxlength="19" autocomplete="cc-number" />
+            </div>
+            <div class="form-group">
+              <label for="card-expiry">Expiry Date</label>
+              <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp" />
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">CVV</label>
+              <input type="text" id="card-cvv" placeholder="•••" maxlength="4" autocomplete="cc-csc" />
+            </div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn-back" type="button">← Back</button>
+            <button class="btn-confirm" type="button">✈️ Confirm Booking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" aria-label="Newsletter subscription">
+  <div class="container">
+    <div class="newsletter-content reveal">
+      <h2>✈️ Get Travel Deals First</h2>
+      <p>Subscribe and receive exclusive deals, travel tips, and destination guides straight to your inbox.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="Enter your email address..." aria-label="Email address" required />
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact" aria-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+        <p class="footer-desc">Your trusted partner for premium travel experiences worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">→ Home</a></li>
+          <li><a href="destinations.html" class="footer-link">→ Destinations</a></li>
+          <li><a href="packages.html" class="footer-link">→ Packages</a></li>
+          <li><a href="booking.html" class="footer-link">→ Book a Trip</a></li>
+          <li><a href="blog.html" class="footer-link">→ Travel Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">→ FAQ</a></li>
+          <li><a href="#" class="footer-link">→ Cancellation Policy</a></li>
+          <li><a href="#" class="footer-link">→ Travel Insurance</a></li>
+          <li><a href="#" class="footer-link">→ Visa Assistance</a></li>
+          <li><a href="#" class="footer-link">→ 24/7 Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><span>123 Travel Street, New York, NY 10001</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-phone"></i></div><span>+1 (800) 123-4567</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><span>hello@wanderlux.com</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WanderLux. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<div class="cookie-banner" role="alert"><p>🍪 We use cookies to enhance your experience. <a href="#">Cookie Policy</a>.</p><div class="cookie-actions"><button class="cookie-accept">Accept All</button><button class="cookie-decline">Decline</button></div></div>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

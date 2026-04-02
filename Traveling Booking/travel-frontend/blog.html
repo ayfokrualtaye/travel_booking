@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WanderLux Blog — Travel stories, tips, and destination guides from our experts." />
+  <title>Travel Blog — WanderLux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .page-hero {
+      position: relative; height: 480px; display: flex; align-items: center;
+      overflow: hidden; background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1920&q=80');
+      background-size: cover; background-position: center; opacity: 0.35;
+    }
+    .page-hero-content { position: relative; z-index: 2; width: 100%; padding-top: 80px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--white); }
+    .page-hero h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 520px; }
+    .blog-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
+    @media (max-width: 1024px) { .blog-layout { grid-template-columns: 1fr; } }
+    .blog-full-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; }
+    @media (max-width: 768px) { .blog-full-grid { grid-template-columns: 1fr; } }
+    .blog-featured {
+      grid-column: span 2; display: grid; grid-template-columns: 1.4fr 1fr;
+      background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08); transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    @media (max-width: 768px) { .blog-featured { grid-column: span 1; grid-template-columns: 1fr; } }
+    .blog-featured:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .blog-featured .blog-img-wrap { height: 100%; min-height: 300px; }
+    .blog-featured .blog-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-featured .blog-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .blog-featured .blog-title { font-size: 1.4rem; }
+    .blog-sidebar { position: sticky; top: 100px; }
+    .sidebar-widget {
+      background: var(--white); border-radius: var(--radius-lg); padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 24px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .sidebar-widget h3 {
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem;
+      color: var(--dark); margin-bottom: 20px; padding-bottom: 12px;
+      border-bottom: 2px solid var(--secondary);
+    }
+    .search-widget { display: flex; gap: 8px; }
+    .search-widget input {
+      flex: 1; padding: 12px 16px; border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      outline: none; transition: var(--transition);
+    }
+    .search-widget input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+    .search-widget button {
+      padding: 12px 16px; background: var(--grad-primary); color: var(--white);
+      border: none; border-radius: 10px; cursor: pointer; transition: var(--transition);
+    }
+    .search-widget button:hover { transform: translateY(-2px); }
+    .category-list { display: flex; flex-direction: column; gap: 8px; }
+    .category-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 10px; background: var(--secondary);
+      cursor: pointer; transition: var(--transition); font-size: 0.88rem; color: var(--text);
+    }
+    .category-item:hover { background: var(--grad-primary); color: var(--white); }
+    .category-item span { font-size: 0.75rem; background: rgba(0,0,0,0.08); padding: 2px 8px; border-radius: 50px; }
+    .category-item:hover span { background: rgba(255,255,255,0.2); }
+    .recent-post { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--secondary); }
+    .recent-post:last-child { border-bottom: none; }
+    .recent-post img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .recent-post-info { flex: 1; }
+    .recent-post-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--dark); margin-bottom: 4px; line-height: 1.4; transition: var(--transition); }
+    .recent-post-title:hover { color: var(--primary); }
+    .recent-post-date { font-size: 0.75rem; color: var(--text-light); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 6px 14px; border-radius: 50px; background: var(--secondary);
+      font-size: 0.8rem; color: var(--text-light); cursor: pointer; transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+    .tag:hover { background: var(--grad-primary); color: var(--white); }
+    .blog-cat-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .blog-cat-btn {
+      padding: 8px 20px; border-radius: 50px; border: 1.5px solid rgba(0,0,0,0.1);
+      background: var(--white); font-family: 'Poppins', sans-serif; font-weight: 600;
+      font-size: 0.82rem; cursor: pointer; transition: var(--transition); color: var(--text-light);
+    }
+    .blog-cat-btn:hover, .blog-cat-btn.active {
+      background: var(--grad-primary); color: var(--white); border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+<div id="page-progress" role="progressbar" aria-label="Page loading"></div>
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="destinations.html" class="nav-link">Destinations</a></li>
+      <li><a href="packages.html" class="nav-link">Packages</a></li>
+      <li><a href="booking.html" class="nav-link">Booking</a></li>
+      <li><a href="blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="theme-picker-wrap">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Change theme" title="Change theme">🎨</button>
+        <div class="theme-picker-panel" id="themePanel" role="menu" aria-label="Choose a theme">
+          <h4>Choose Theme</h4>
+          <div class="theme-option active" data-theme="light" role="menuitem" tabindex="0"><div class="theme-swatch swatch-light"></div><div class="theme-option-info"><div class="theme-option-name">Light</div><div class="theme-option-desc">Clean sky blue</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="dark" role="menuitem" tabindex="0"><div class="theme-swatch swatch-dark"></div><div class="theme-option-info"><div class="theme-option-name">Dark</div><div class="theme-option-desc">Midnight navy</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="neon" role="menuitem" tabindex="0"><div class="theme-swatch swatch-neon"></div><div class="theme-option-info"><div class="theme-option-name">Neon</div><div class="theme-option-desc">Electric purple</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="sun" role="menuitem" tabindex="0"><div class="theme-swatch swatch-sun"></div><div class="theme-option-info"><div class="theme-option-name">Sun</div><div class="theme-option-desc">Warm amber gold</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="forest" role="menuitem" tabindex="0"><div class="theme-swatch swatch-forest"></div><div class="theme-option-info"><div class="theme-option-name">Forest</div><div class="theme-option-desc">Deep emerald</div></div><span class="theme-check">✓</span></div>
+          <div class="theme-option" data-theme="ocean" role="menuitem" tabindex="0"><div class="theme-swatch swatch-ocean"></div><div class="theme-option-info"><div class="theme-option-name">Ocean</div><div class="theme-option-desc">Teal aqua depths</div></div><span class="theme-check">✓</span></div>
+        </div>
+      </div>
+      <button class="nav-wishlist" aria-label="View wishlist"><i class="fas fa-heart" aria-hidden="true"></i><span class="wishlist-count">0</span></button>
+      <a href="booking.html" class="btn btn-primary"><i class="fas fa-plane-departure" aria-hidden="true"></i> Book Now</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero" aria-label="Blog hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><span>Blog</span>
+      </nav>
+      <h1>Travel Stories & Tips</h1>
+      <p>Guides, stories, and insider tips from our travel experts and community.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG CONTENT -->
+<section class="section" style="background:var(--secondary)" aria-label="Blog posts">
+  <div class="container">
+    <div class="blog-layout">
+
+      <!-- Main Content -->
+      <div>
+        <div class="blog-cat-filter" role="group" aria-label="Filter by category">
+          <button class="blog-cat-btn active" data-cat="all">All Posts</button>
+          <button class="blog-cat-btn" data-cat="adventure">🏔️ Adventure</button>
+          <button class="blog-cat-btn" data-cat="culture">🏛️ Culture</button>
+          <button class="blog-cat-btn" data-cat="tips">💡 Travel Tips</button>
+          <button class="blog-cat-btn" data-cat="food">🍜 Food</button>
+          <button class="blog-cat-btn" data-cat="luxury">💎 Luxury</button>
+        </div>
+
+        <div class="blog-full-grid" id="blog-grid">
+
+          <!-- Featured Post -->
+          <article class="blog-featured blog-card reveal" data-cat="adventure">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Swiss Alps" loading="lazy" />
+              <span class="blog-category adventure">Adventure</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Mar 15, 2026</span>
+                <span>👤 Alex Turner</span>
+                <span>⏱ 5 min read</span>
+              </div>
+              <h2 class="blog-title">10 Hidden Gems in the Swiss Alps You Must Visit</h2>
+              <p class="blog-excerpt">Beyond the famous ski resorts lies a world of untouched beauty. We explored the lesser-known valleys, crystal-clear lakes, and charming villages that most tourists never discover. From the tiny hamlet of Mürren to the emerald waters of Oeschinensee, these are the places that will take your breath away.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal" data-cat="culture">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80" alt="Tokyo" loading="lazy" />
+              <span class="blog-category culture">Culture</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Mar 10, 2026</span>
+                <span>👤 Yuki Tanaka</span>
+                <span>⏱ 7 min read</span>
+              </div>
+              <h3 class="blog-title">Tokyo on a Budget: The Ultimate 2026 Guide</h3>
+              <p class="blog-excerpt">Japan's capital doesn't have to break the bank. From free temples to affordable ramen spots, here's how to experience Tokyo's magic without spending a fortune.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-1" data-cat="tips">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&q=80" alt="Maldives" loading="lazy" />
+              <span class="blog-category tips">Travel Tips</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Mar 5, 2026</span>
+                <span>👤 Emma Wilson</span>
+                <span>⏱ 4 min read</span>
+              </div>
+              <h3 class="blog-title">Maldives: When to Go, What to Pack & How to Save</h3>
+              <p class="blog-excerpt">Planning a Maldives trip? We break down the best seasons, essential packing tips, and insider tricks to get the most out of your overwater bungalow experience.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-2" data-cat="food">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=700&q=80" alt="Bangkok Street Food" loading="lazy" />
+              <span class="blog-category adventure">Food</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Feb 28, 2026</span>
+                <span>👤 Marco Rossi</span>
+                <span>⏱ 6 min read</span>
+              </div>
+              <h3 class="blog-title">Bangkok's Best Street Food: A Foodie's Guide</h3>
+              <p class="blog-excerpt">From pad thai to mango sticky rice, Bangkok's street food scene is legendary. Here's where to eat, what to order, and how to navigate the night markets like a local.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal" data-cat="luxury">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=700&q=80" alt="Santorini Luxury" loading="lazy" />
+              <span class="blog-category tips">Luxury</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Feb 20, 2026</span>
+                <span>👤 Sophie Laurent</span>
+                <span>⏱ 8 min read</span>
+              </div>
+              <h3 class="blog-title">Santorini's Most Exclusive Hotels & Experiences</h3>
+              <p class="blog-excerpt">Cave suites with infinity pools, private sunset cruises, and Michelin-starred dining — we review the very best luxury experiences Santorini has to offer.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-1" data-cat="tips">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=700&q=80" alt="Travel Packing" loading="lazy" />
+              <span class="blog-category tips">Travel Tips</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Feb 14, 2026</span>
+                <span>👤 James Carter</span>
+                <span>⏱ 5 min read</span>
+              </div>
+              <h3 class="blog-title">The Ultimate Carry-On Packing List for 2026</h3>
+              <p class="blog-excerpt">Pack smarter, not heavier. Our travel experts share the definitive carry-on packing list that covers every trip type — from beach holidays to business travel.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-2" data-cat="culture">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=700&q=80" alt="Venice" loading="lazy" />
+              <span class="blog-category culture">Culture</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Feb 8, 2026</span>
+                <span>👤 Isabella Conti</span>
+                <span>⏱ 6 min read</span>
+              </div>
+              <h3 class="blog-title">Venice Beyond the Crowds: Secret Spots & Local Life</h3>
+              <p class="blog-excerpt">Skip the tourist traps and discover the real Venice — quiet calli, authentic bacari, and hidden campi that most visitors never find.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="blog-card reveal" data-cat="adventure">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700&q=80" alt="Rio" loading="lazy" />
+              <span class="blog-category adventure">Adventure</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span>📅 Jan 30, 2026</span>
+                <span>👤 Carlos Mendez</span>
+                <span>⏱ 7 min read</span>
+              </div>
+              <h3 class="blog-title">Rio Carnival 2026: Everything You Need to Know</h3>
+              <p class="blog-excerpt">The world's greatest party is back. From samba schools to blocos, here's your complete guide to experiencing Rio Carnival like a true carioca.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pagination -->
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:48px" aria-label="Pagination">
+          <button style="width:40px;height:40px;border-radius:10px;border:1.5px solid rgba(0,0,0,0.1);background:var(--grad-primary);color:var(--white);font-weight:700;cursor:pointer;">1</button>
+          <button style="width:40px;height:40px;border-radius:10px;border:1.5px solid rgba(0,0,0,0.1);background:var(--white);color:var(--text);font-weight:600;cursor:pointer;transition:all 0.3s">2</button>
+          <button style="width:40px;height:40px;border-radius:10px;border:1.5px solid rgba(0,0,0,0.1);background:var(--white);color:var(--text);font-weight:600;cursor:pointer;transition:all 0.3s">3</button>
+          <button style="padding:0 16px;height:40px;border-radius:10px;border:1.5px solid rgba(0,0,0,0.1);background:var(--white);color:var(--text);font-weight:600;cursor:pointer;transition:all 0.3s">Next →</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="blog-sidebar" aria-label="Blog sidebar">
+        <div class="sidebar-widget">
+          <h3>🔍 Search</h3>
+          <div class="search-widget">
+            <input type="text" placeholder="Search articles..." aria-label="Search blog" />
+            <button type="button" aria-label="Search"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>📂 Categories</h3>
+          <div class="category-list">
+            <div class="category-item">🏔️ Adventure <span>12</span></div>
+            <div class="category-item">🏛️ Culture <span>8</span></div>
+            <div class="category-item">💡 Travel Tips <span>15</span></div>
+            <div class="category-item">🍜 Food & Drink <span>6</span></div>
+            <div class="category-item">💎 Luxury Travel <span>9</span></div>
+            <div class="category-item">👨‍👩‍👧 Family Travel <span>5</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>🕐 Recent Posts</h3>
+          <div class="recent-post">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=80" alt="Swiss Alps" loading="lazy" />
+            <div class="recent-post-info">
+              <div class="recent-post-title">10 Hidden Gems in the Swiss Alps</div>
+              <div class="recent-post-date">Mar 15, 2026</div>
+            </div>
+          </div>
+          <div class="recent-post">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=200&q=80" alt="Tokyo" loading="lazy" />
+            <div class="recent-post-info">
+              <div class="recent-post-title">Tokyo on a Budget: 2026 Guide</div>
+              <div class="recent-post-date">Mar 10, 2026</div>
+            </div>
+          </div>
+          <div class="recent-post">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=200&q=80" alt="Maldives" loading="lazy" />
+            <div class="recent-post-info">
+              <div class="recent-post-title">Maldives: When to Go & What to Pack</div>
+              <div class="recent-post-date">Mar 5, 2026</div>
+            </div>
+          </div>
+          <div class="recent-post">
+            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=200&q=80" alt="Bangkok" loading="lazy" />
+            <div class="recent-post-info">
+              <div class="recent-post-title">Bangkok's Best Street Food Guide</div>
+              <div class="recent-post-date">Feb 28, 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>🏷️ Popular Tags</h3>
+          <div class="tag-cloud">
+            <span class="tag">Bali</span>
+            <span class="tag">Japan</span>
+            <span class="tag">Europe</span>
+            <span class="tag">Budget Travel</span>
+            <span class="tag">Luxury</span>
+            <span class="tag">Beach</span>
+            <span class="tag">Adventure</span>
+            <span class="tag">Food</span>
+            <span class="tag">Solo Travel</span>
+            <span class="tag">Honeymoon</span>
+            <span class="tag">Family</span>
+            <span class="tag">Packing Tips</span>
+          </div>
+        </div>
+
+        <div class="sidebar-widget" style="background:var(--grad-primary);border:none">
+          <h3 style="color:var(--white);border-bottom-color:rgba(255,255,255,0.2)">✈️ Newsletter</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.85);margin-bottom:16px">Get the latest travel stories delivered to your inbox.</p>
+          <form novalidate style="display:flex;flex-direction:column;gap:10px">
+            <input type="email" placeholder="Your email address" aria-label="Email" style="padding:12px 16px;border-radius:10px;border:none;font-family:'Inter',sans-serif;font-size:0.9rem;outline:none;" />
+            <button type="submit" style="padding:12px;background:var(--white);color:var(--primary);border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-weight:700;cursor:pointer;transition:all 0.3s">Subscribe</button>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" aria-label="Newsletter subscription">
+  <div class="container">
+    <div class="newsletter-content reveal">
+      <h2>✈️ Get Travel Deals First</h2>
+      <p>Subscribe and receive exclusive deals, travel tips, and destination guides straight to your inbox.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="Enter your email address..." aria-label="Email address" required />
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact" aria-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon" aria-hidden="true">✈️</div>WanderLux</a>
+        <p class="footer-desc">Your trusted partner for premium travel experiences worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">→ Home</a></li>
+          <li><a href="destinations.html" class="footer-link">→ Destinations</a></li>
+          <li><a href="packages.html" class="footer-link">→ Packages</a></li>
+          <li><a href="booking.html" class="footer-link">→ Book a Trip</a></li>
+          <li><a href="blog.html" class="footer-link">→ Travel Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Blog Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">→ Adventure</a></li>
+          <li><a href="#" class="footer-link">→ Culture</a></li>
+          <li><a href="#" class="footer-link">→ Travel Tips</a></li>
+          <li><a href="#" class="footer-link">→ Food & Drink</a></li>
+          <li><a href="#" class="footer-link">→ Luxury Travel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><span>123 Travel Street, New York, NY 10001</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-phone"></i></div><span>+1 (800) 123-4567</span></div>
+          <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><span>hello@wanderlux.com</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WanderLux. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<div class="cookie-banner" role="alert"><p>🍪 We use cookies to enhance your experience. <a href="#">Cookie Policy</a>.</p><div class="cookie-actions"><button class="cookie-accept">Accept All</button><button class="cookie-decline">Decline</button></div></div>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script>
+  document.querySelectorAll('.blog-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.blog-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('#blog-grid article').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
